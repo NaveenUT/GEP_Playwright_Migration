@@ -9,6 +9,12 @@ test-results-*/
 blob-report/
 playwright/.cache/
 # Timestamped reports of each run: reports/GEP_Report_<date>_<time>/ (html/ and monocart/)
+reports/
 
 # Extracted Tosca exports (regenerate with the tosca-tsu-to-playwright extractor)
 tosca-exports/
+
+# Local secrets and browser state (never commit)
+.env
+.auth/
+.chrome-profile/
