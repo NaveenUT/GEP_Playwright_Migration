@@ -37,13 +37,13 @@ export const ENV = {
   // the last one (global teardown); the tests start from that saved session instead of signing out and in each time.
   // Setup and teardown are not tests, so they do not appear in the test count.
   signInOnce: read('SIGN_IN_ONCE') === 'true',
-  // VIDEO (off | on | retain-on-failure | on-first-retry). Default: retain-on-failure on CI, off locally, because
-  // live video encoding slows a run a lot on low-end laptops. Traces and screenshots of failures are still kept.
-  video: (read('VIDEO') || (process.env.CI ? 'retain-on-failure' : 'off')) as
+  // VIDEO (off | on | retain-on-failure | on-first-retry). Default: retain-on-failure (locally and on CI), so failed
+  // tests get a video in the HTML report. Set VIDEO=off in .env if live video encoding slows a low-end laptop too much.
+  video: (read('VIDEO') || 'retain-on-failure') as
     'off' | 'on' | 'retain-on-failure' | 'on-first-retry',
-  // TRACE (same values). Default: retain-on-failure on CI, off locally: recording a trace snapshots the page on every
-  // action. A failed test still gets its screenshot and page snapshot (error-context.md, used by the heal script).
-  trace: (read('TRACE') || (process.env.CI ? 'retain-on-failure' : 'off')) as
+  // TRACE (same values). Default: retain-on-failure (locally and on CI). Set TRACE=off in .env to skip it: recording
+  // a trace snapshots the page on every action. A failed test always gets its screenshot and page snapshot.
+  trace: (read('TRACE') || 'retain-on-failure') as
     'off' | 'on' | 'retain-on-failure' | 'on-first-retry',
 };
 
